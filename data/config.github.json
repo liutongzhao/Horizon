@@ -1,15 +1,14 @@
 {
   "ai": {
     "provider": "deepseek",
-    "model": "deepseek-v4-flash",
+    "model": "deepseek-flash",
     "base_url": "https://api.deepseek.com",
     "api_key_env": "DEEPSEEK_API_KEY",
     "temperature": 0.3,
     "max_tokens": 8192,
     "throttle_sec": 1,
     "languages": [
-      "zh",
-      "en"
+      "zh"
     ],
     "analysis_concurrency": 5,
     "enrichment_concurrency": 5
@@ -23,11 +22,7 @@
         "topic_dedup": true
       },
       "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
-      },
-      "finance-news": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       }
     }
@@ -38,6 +33,23 @@
         "type": "user_events",
         "username": "karpathy",
         "enabled": true,
+        "category": "ai-pioneers",
+        "profile": "tech-news"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "anthropics",
+        "repo": "claude-code",
+        "enabled": true,
+        "category": "ai-agents",
+        "profile": "tech-news"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "openai",
+        "repo": "codex",
+        "enabled": true,
+        "category": "ai-agents",
         "profile": "tech-news"
       },
       {
@@ -45,6 +57,7 @@
         "owner": "vllm-project",
         "repo": "vllm",
         "enabled": true,
+        "category": "llm-inference",
         "profile": "tech-news"
       },
       {
@@ -52,29 +65,155 @@
         "owner": "sgl-project",
         "repo": "sglang",
         "enabled": true,
+        "category": "llm-inference",
         "profile": "tech-news"
       },
       {
         "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
+        "owner": "ggml-org",
+        "repo": "llama.cpp",
         "enabled": true,
+        "category": "llm-inference",
+        "profile": "tech-news"
+      },
+      {
+        "type": "repo_releases",
+        "owner": "huggingface",
+        "repo": "transformers",
+        "enabled": true,
+        "category": "ai-frameworks",
         "profile": "tech-news"
       }
     ],
     "hackernews": {
       "enabled": true,
       "fetch_top_stories": 30,
-      "min_score": 150,
+      "min_score": 120,
+      "category": "hacker-news",
+      "profile": "tech-news"
+    },
+    "ossinsight": {
+      "enabled": true,
+      "period": "past_24_hours",
+      "languages": [
+        "Python",
+        "TypeScript",
+        "Rust"
+      ],
+      "keywords": [],
+      "min_stars": 25,
+      "max_items": 20,
+      "category": "github-trending",
       "profile": "tech-news"
     },
     "rss": [
       {
-        "name": "Simon Willison",
+        "name": "OpenAI Official News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Anthropic Official News",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Anthropic Engineering",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Anthropic Research",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google DeepMind Blog",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Google AI Blog",
+        "url": "https://blog.google/technology/ai/rss/",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Meta AI Blog",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "xAI Official News",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml",
+        "enabled": true,
+        "category": "ai-labs",
+        "profile": "tech-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Hugging Face Daily Papers",
+        "url": "https://papers.takara.ai/api/feed",
+        "enabled": true,
+        "category": "hf-papers",
+        "profile": "tech-blog"
+      },
+      {
+        "name": "Hugging Face Official Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "enabled": true,
+        "category": "hf-papers",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "GitHub Trending - Daily All",
+        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
+        "enabled": true,
+        "category": "github-trending",
+        "profile": "tech-news"
+      },
+      {
+        "name": "GitHub Trending - Daily Python",
+        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/python.xml",
+        "enabled": true,
+        "category": "github-trending",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Simon Willison (AI Engineering)",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
-        "category": "ai-tools",
+        "category": "ai-engineering",
         "profile": "tech-news"
+      },
+      {
+        "name": "Cursor Official Blog",
+        "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml",
+        "enabled": true,
+        "category": "ai-engineering",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
       },
       {
         "name": "vLLM Blog",
@@ -85,55 +224,16 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
-        "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "GitHub Trending - Daily",
-        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
-        "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
-      },
-      {
         "name": "Semianalysis",
         "url": "https://newsletter.semianalysis.com/feed",
         "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
+        "category": "ai-infra",
+        "profile": "tech-blog"
       }
     ],
     "reddit": {
       "enabled": true,
       "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
         {
           "subreddit": "LocalLLaMA",
           "enabled": true,
@@ -141,6 +241,17 @@
           "time_filter": "day",
           "fetch_limit": 10,
           "min_score": 60,
+          "category": "open-source-ai",
+          "profile": "tech-news"
+        },
+        {
+          "subreddit": "MachineLearning",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 60,
+          "category": "ai-research",
           "profile": "tech-news"
         }
       ],
@@ -148,30 +259,50 @@
       "fetch_comments": 10
     },
     "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
+      "enabled": false,
+      "channels": []
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 18,
     "profile_order": [
       "tech-news",
-      "tech-blog",
-      "finance-news"
+      "tech-blog"
     ],
-    "category_groups": {},
+    "category_groups": {
+      "labs": {
+        "limit": 6,
+        "categories": [
+          "ai-labs",
+          "ai-pioneers",
+          "ai-agents"
+        ]
+      },
+      "opensource": {
+        "limit": 5,
+        "categories": [
+          "github-trending",
+          "open-source-ai",
+          "ai-frameworks",
+          "llm-inference"
+        ]
+      },
+      "research_and_community": {
+        "limit": 7,
+        "categories": [
+          "hf-papers",
+          "ai-research",
+          "hacker-news",
+          "ai-engineering",
+          "ai-infra"
+        ]
+      }
+    },
     "default_group": "other",
-    "default_group_limit": null
+    "default_group_limit": 3
   },
   "webhook": {
     "enabled": true,
